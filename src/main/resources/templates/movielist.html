@@ -12,6 +12,15 @@
 <body>
 
     <h1>Movie list</h1>
+    <h6 sec:authorize="hasAuthority('ADMIN')">Logged in as: <span sec:authentication="name"></span></h6>
+
+    <!-- Näkyy vain adminille-->
+    <form sec:authorize="hasAuthority('ADMIN')" th:action="@{/logout}" method="post">
+        <button type="submit" class="btn btn-secondary">Log out</button>
+    </form>
+
+    <!-- Näkyy vain vieraalle-->
+    <a sec:authorize="isAnonymous()" th:href="@{/moviediary}" class="btn btn-secondary">Back</a>
 
     <table class="table table-striped">
         <tr>

@@ -21,6 +21,7 @@ public class WebSecurityConfig {
         http
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/movielist").permitAll()
+                        .requestMatchers("/css/**").permitAll()
                         .anyRequest().authenticated())
 
                 .formLogin(formlogin -> formlogin
