@@ -21,12 +21,7 @@ import hh.backend.moviediary.domain.GenreRepository;
 @SpringBootApplication
 public class MovieDiaryApplication {
 
-	private final UserRepository userRepository;
 	private static final Logger log = LoggerFactory.getLogger(MovieDiaryApplication.class);
-
-	MovieDiaryApplication(UserRepository userRepository) {
-		this.userRepository = userRepository;
-	}
 
 	public static void main(String[] args) {
 		SpringApplication.run(MovieDiaryApplication.class, args);
