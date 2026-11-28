@@ -26,19 +26,23 @@
         <tr>
             <th>Title</th>
             <th>Director</th>
+            <th>Genre</th>
             <th>Release year</th>
             <th>Watched date</th>
             <th>Rating 0-5</th>
-            <th>Genre</th>
+            <th>Review</th>
+
         </tr>
 
         <tr th:each="movie : ${movies}">
             <td th:text="${movie.title}"></td>
             <td th:text="${movie.director}"></td>
+            <td th:text="${movie.genre.name}"></td>
             <td th:text="${movie.releaseYear}"></td>
             <td th:text="${movie.watchedDate}"></td>
             <td th:text="${movie.rating}"></td>
-            <td th:text="${movie.genre.name}"></td>
+            <td th:text="${movie.review}"></td>
+
 
             <td sec:authorize="hasAuthority('ADMIN')">
                 <a class="btn btn-danger" th:href="@{/delete/{id}(id=${movie.id})}"
