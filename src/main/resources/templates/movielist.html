@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
 
 <head>
     <meta charset="UTF-8">
@@ -30,13 +31,13 @@
             <td th:text="${movie.rating}"></td>
             <td th:text="${movie.genre.name}"></td>
 
-            <td>
+            <td sec:authorize="hasAuthority('ADMIN')">
                 <a class="btn btn-danger" th:href="@{/delete/{id}(id=${movie.id})}">Delete</a>
                 <a class="btn btn-warning" th:href="@{/edit/{id}(id=${movie.id})}">Edit</a>
             </td>
         </tr>
     </table>
-    <a class="btn btn-success" th:href="@{/add}">Add Movie</a>
+    <a class="btn btn-success" sec:authorize="hasAuthority('ADMIN')" th:href="@{/add}">Add Movie</a>
 
 </body>
 

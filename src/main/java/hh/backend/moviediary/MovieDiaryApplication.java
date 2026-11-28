@@ -2,11 +2,14 @@ package hh.backend.moviediary;
 
 import hh.backend.moviediary.domain.Movie;
 import hh.backend.moviediary.domain.MovieRepository;
+import hh.backend.moviediary.domain.User;
+import hh.backend.moviediary.domain.UserRepository;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+
 import java.time.LocalDate;
 
 import org.slf4j.Logger;
@@ -18,14 +21,23 @@ import hh.backend.moviediary.domain.GenreRepository;
 @SpringBootApplication
 public class MovieDiaryApplication {
 
+	private final UserRepository userRepository;
 	private static final Logger log = LoggerFactory.getLogger(MovieDiaryApplication.class);
+
+	MovieDiaryApplication(UserRepository userRepository) {
+		this.userRepository = userRepository;
+	}
 
 	public static void main(String[] args) {
 		SpringApplication.run(MovieDiaryApplication.class, args);
 	}
 
 	@Bean
-	public CommandLineRunner demo(GenreRepository genreRepository, MovieRepository movieRepository) {
+	public CommandLineRunner demo(
+			GenreRepository genreRepository,
+			MovieRepository movieRepository,
+			UserRepository userRepository) {
+
 		return args -> {
 
 			// luodaan genret
@@ -96,6 +108,18 @@ public class MovieDiaryApplication {
 			}
 			log.info("Movies");
 			movieRepository.findAll().forEach(movie -> log.info(movie.toString()));
+
+			if (userRepository.count() == 0) {
+
+				User admin = new User(
+						"admin",
+						"$2a$10$3VtnGOljtIeOGsCuODWQuOFCfsPkFUYt7aHBLW4Efdznc2OG8CIO2",
+						"admin@example.com",
+						"ADMIN");
+
+				userRepository.save(admin);
+
+			}
 		};
 	}
 }

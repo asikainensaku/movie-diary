@@ -1,5 +1,6 @@
 package hh.backend.moviediary.web;
 
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -35,6 +36,7 @@ public class MovieController {
         return "movielist"; // movielist.html
     }
 
+    @Secured("ADMIN")
     @GetMapping("/add")
     public String addMovie(Model model) {
         model.addAttribute("movie", new Movie());
@@ -42,6 +44,7 @@ public class MovieController {
         return "addmovie"; // addmovie.html
     }
 
+    @Secured("ADMIN")
     @PostMapping("/save")
     public String saveMovie(@Valid Movie movie, BindingResult bindingResult, Model model) {
 
@@ -64,12 +67,14 @@ public class MovieController {
         return "redirect:/movielist";
     }
 
+    @Secured("ADMIN")
     @GetMapping("/delete/{id}")
     public String deleteMovie(@PathVariable("id") Long id) {
         movieRepository.deleteById(id);
         return "redirect:/movielist";
     }
 
+    @Secured("ADMIN")
     @GetMapping("/edit/{id}")
     public String editMovie(@PathVariable("id") Long id, Model model) {
         model.addAttribute("movie", movieRepository.findById(id).get());
