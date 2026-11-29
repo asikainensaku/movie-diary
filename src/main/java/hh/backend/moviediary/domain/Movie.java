@@ -4,6 +4,8 @@ import java.time.LocalDate;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -42,6 +44,7 @@ public class Movie {
 
     @NotNull
     @ManyToOne
+    @JsonIgnoreProperties("movies")
     private Genre genre;
 
     public Movie(String title, String director, int releaseYear, LocalDate watchedDate, int rating, String review,

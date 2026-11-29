@@ -3,7 +3,7 @@ package hh.backend.moviediary.domain;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -23,7 +23,7 @@ public class Genre {
     private String name;
 
     @OneToMany(mappedBy = "genre")
-    @JsonIgnore
+    @JsonIgnoreProperties("genre")
     private List<Movie> movies = new ArrayList<>();
 
     public Genre(String name) {
