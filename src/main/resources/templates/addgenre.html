@@ -5,11 +5,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add genre</title>
+    <link type="text/css" rel="stylesheet" href="/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}" />
 </head>
 
-<body>
+<body class="container">
 
-    <h>Add genre</h>
+    <h1>Add genre</h1>
+
+    <form th:object="${genre}" th:action="@{/savegenre}" method="post">
+
+        <div>
+            <label for="name" class="form-label">Genre name</label>
+            <input type="text" id="name" th:field="*{name}" class="form-control">
+            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-danger">
+
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Save</button>
+        <a th:href="@{/genres}" class="btn btn-secondary">Cancel</a>
+    </form>
 
 </body>
 

@@ -16,6 +16,8 @@
 
     <!-- Näkyy vain adminille-->
     <form sec:authorize="hasAuthority('ADMIN')" th:action="@{/logout}" method="post">
+        <a class="btn btn-success" th:href="@{/add}">Add Movie</a>
+        <a class="btn btn-success" th:href="@{/genres}">Genre List</a>
         <button type="submit" class="btn btn-secondary">Log out</button>
     </form>
 
@@ -51,7 +53,7 @@
             </td>
         </tr>
     </table>
-    <a class="btn btn-success" sec:authorize="hasAuthority('ADMIN')" th:href="@{/add}">Add Movie</a>
+
 
 </body>
 
