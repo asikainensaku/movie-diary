@@ -28,21 +28,21 @@ public class Movie {
     @NotBlank
     private String director;
 
-    @NotNull
+    @NotNull(message = "must not be blank")
     private Integer releaseYear;
 
-    @NotNull
+    @NotNull(message = "must not be blank")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate watchedDate;
 
-    @NotNull
+    @NotNull(message = "must not be blank")
     @Min(0)
     @Max(5)
     private Integer rating;
 
     private String review;
 
-    @NotNull
+    @NotNull(message = "must not be blank")
     @ManyToOne
     @JsonIgnoreProperties("movies")
     private Genre genre;
